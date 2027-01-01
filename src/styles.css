@@ -1,0 +1,625 @@
+@font-face {
+  font-family: 'League Gothic';
+  src: url('./fonts/league-gothic.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Source Sans 3';
+  src: url('./fonts/source-sans-3.woff2') format('woff2');
+  font-weight: 200 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --noir: #0b0b0d;
+  --case: #1b1b20;
+  --blanc: #f7f5f0;
+  --doux: #bab7b0;
+  --jaune: #f5c518;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--noir);
+  color: var(--blanc);
+  font: 400 1.15rem/1.5 'Source Sans 3', system-ui, sans-serif;
+}
+
+h1,
+h2,
+.marque {
+  font-family: 'League Gothic', Impact, sans-serif;
+  font-weight: 400;
+  line-height: 0.9;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(3rem, 2.2rem + 3vw, 5rem);
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+button,
+input {
+  border: 2px solid currentColor;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  min-height: 46px;
+  padding: 0 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover,
+button[aria-pressed='true'] {
+  background: var(--jaune);
+  border-color: var(--jaune);
+  color: var(--noir);
+}
+
+:focus-visible {
+  outline: 3px solid var(--jaune);
+  outline-offset: 3px;
+}
+
+.cadre {
+  width: min(100% - 40px, 1280px);
+  margin-inline: auto;
+}
+
+.invisible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* En-tête */
+.entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 32px;
+  padding: 14px 0;
+}
+
+.marque {
+  padding: 8px 0;
+  font-size: 2rem;
+  text-decoration: none;
+}
+
+.marque:hover {
+  color: var(--jaune);
+}
+
+.entete form {
+  display: flex;
+  flex: 0 1 430px;
+  min-width: 0;
+}
+
+.entete input {
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+  padding: 0 14px;
+  border-right: 0;
+}
+
+.entete input::placeholder {
+  color: var(--doux);
+}
+
+/* Accueil */
+.affiche > img {
+  width: 100%;
+  height: min(68vh, 760px);
+  object-fit: cover;
+  object-position: 50% 22%;
+}
+
+.affiche .cadre {
+  display: grid;
+  grid-template-columns: auto minmax(0, 24em);
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px 48px;
+  padding: 28px 0 44px;
+}
+
+.affiche h1 {
+  font-size: clamp(5.2rem, 15vw, 13rem);
+  line-height: 0.82;
+}
+
+.affiche p {
+  font-size: 1.3rem;
+  line-height: 1.4;
+}
+
+.message {
+  padding: 40px 0;
+  font-size: 1.3rem;
+}
+
+.message button {
+  margin-top: 14px;
+}
+
+/* Les sept cases : celle qu'on survole s'élargit, comme une vignette de BD */
+.cases {
+  display: flex;
+  gap: 6px;
+  height: min(74vh, 620px);
+  padding: 6px;
+  background: var(--blanc);
+}
+
+.cases li {
+  flex: 1 1 0;
+  min-width: 0;
+  transition: flex-grow 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: arriver 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(var(--rang) * 60ms);
+}
+
+.cases li:hover,
+.cases li:focus-within {
+  flex-grow: 2.4;
+}
+
+.cases a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--fiche);
+  color: var(--encre);
+  text-decoration: none;
+}
+
+.cases img {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+.cases span {
+  padding: 14px 8px;
+  font-family: 'League Gothic', Impact, sans-serif;
+  font-size: clamp(1.3rem, 2.1vw, 2.2rem);
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@keyframes arriver {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+}
+
+.ligue {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+  align-items: center;
+  gap: 40px 80px;
+  padding: 96px 0;
+}
+
+.ligue p {
+  max-width: 34em;
+  margin-top: 20px;
+  font-size: 1.3rem;
+}
+
+.ligue img {
+  height: auto;
+}
+
+.combat {
+  background: var(--jaune);
+  color: var(--noir);
+}
+
+.combat img {
+  width: 100%;
+  height: min(70vh, 640px);
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+
+.combat p {
+  padding: 22px 0 26px;
+  font-family: 'League Gothic', Impact, sans-serif;
+  font-size: clamp(2rem, 4.6vw, 4rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* Galerie */
+.galerie {
+  padding: 96px 0;
+}
+
+.filtres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 28px 0 16px;
+}
+
+.tuiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.tuiles a {
+  display: block;
+  height: 100%;
+  background: var(--case);
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+
+.tuiles a:hover,
+.tuiles a:focus-visible {
+  background: var(--fiche);
+  color: var(--encre);
+}
+
+.tuiles li {
+  overflow: hidden;
+}
+
+.tuiles img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: 50% 12%;
+}
+
+.tuiles span {
+  display: block;
+  padding: 12px 14px 16px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.tuiles b {
+  display: block;
+  font-size: 1.25rem;
+}
+
+.action {
+  display: block;
+  margin: 32px auto 0;
+}
+
+/* Fiche d'un personnage */
+.fiche {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  background: var(--fiche);
+  color: var(--encre);
+}
+
+.fiche :focus-visible {
+  outline-color: currentColor;
+}
+
+.portrait {
+  overflow: clip;
+  animation: devoiler 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.portrait img {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  max-height: 100%;
+  object-fit: cover;
+  object-position: 50% 10%;
+}
+
+@keyframes devoiler {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+.texte {
+  max-width: 820px;
+  padding: 32px 40px 48px clamp(28px, 5vw, 80px);
+}
+
+.retour {
+  display: inline-block;
+  padding: 8px 0;
+  font-weight: 700;
+}
+
+.fiche h1 {
+  margin-top: 20px;
+  font-size: clamp(4.4rem, 10vw, 10rem);
+  line-height: 0.84;
+  overflow-wrap: break-word;
+}
+
+.fiche h2 {
+  margin-top: 52px;
+  font-size: 3rem;
+}
+
+.vrai-nom {
+  margin-top: 14px;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.intro {
+  margin-top: 28px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.description {
+  max-width: 36em;
+  margin-top: 16px;
+  font-size: 1.2rem;
+}
+
+blockquote {
+  max-width: 34em;
+  margin-top: 28px;
+  font-size: 1.2rem;
+}
+
+blockquote p {
+  font-style: italic;
+}
+
+blockquote footer {
+  margin-top: 6px;
+  font-weight: 700;
+}
+
+.pouvoirs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.pouvoirs li {
+  padding: 8px 14px;
+  background: var(--encre);
+  color: var(--fiche);
+  font-weight: 700;
+}
+
+.stats {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.stats div {
+  display: grid;
+  grid-template-columns: 7.5em 1fr 2.2em;
+  align-items: center;
+  gap: 12px;
+}
+
+.stats div::before {
+  content: '';
+  order: 1;
+  height: 16px;
+  background: linear-gradient(currentColor 0 0) 0 / var(--part) 100% no-repeat,
+    color-mix(in srgb, currentColor 22%, transparent);
+  animation: remplir 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(0.2s + var(--rang) * 70ms);
+}
+
+@keyframes remplir {
+  from {
+    background-size: 0 100%, auto;
+  }
+}
+
+.stats dt {
+  font-weight: 600;
+}
+
+.stats dd {
+  order: 2;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.infos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 40px;
+  margin-top: 48px;
+}
+
+.infos dt {
+  font-size: 1rem;
+}
+
+.infos dd {
+  font-weight: 700;
+}
+
+.voisins {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 52px;
+}
+
+.voisins a {
+  padding: 14px 18px;
+  border: 2px solid currentColor;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.voisins a:last-child {
+  text-align: right;
+}
+
+.voisins a:hover {
+  background: var(--encre);
+  border-color: var(--encre);
+  color: var(--fiche);
+}
+
+.voisins small {
+  display: block;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+/* Pied de page */
+.pied {
+  display: grid;
+  gap: 16px;
+  padding: 48px 0;
+}
+
+.pied p {
+  max-width: 44em;
+}
+
+.pied p:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  font-weight: 700;
+}
+
+@media (max-width: 800px) {
+  .entete form {
+    flex: 1 1 100%;
+  }
+
+  .affiche > img {
+    height: 52vh;
+  }
+
+  .affiche .cadre,
+  .ligue,
+  .fiche {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .affiche h1 {
+    font-size: 21vw;
+  }
+
+  .cases {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    height: auto;
+  }
+
+  .cases li {
+    grid-column: span 2;
+    height: 210px;
+  }
+
+  .cases li:nth-child(-n + 4) {
+    grid-column: span 3;
+    height: 270px;
+  }
+
+  .cases span {
+    padding: 11px 4px;
+    font-size: 1.35rem;
+  }
+
+  .ligue,
+  .galerie {
+    padding: 64px 0;
+  }
+
+  .ligue img {
+    width: min(100%, 340px);
+  }
+
+  .tuiles {
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  }
+
+  .portrait img {
+    position: static;
+    height: 108vw;
+    max-height: 560px;
+  }
+
+  .texte {
+    padding: 20px 20px 48px;
+  }
+
+  .fiche h1 {
+    font-size: clamp(4rem, 20vw, 7rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  ::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
