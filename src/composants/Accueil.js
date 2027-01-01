@@ -1,5 +1,6 @@
 import React from 'react';
-import combat from '../images/combat.webp';
+import accueil1440 from '../images/accueil-1440.webp';
+import accueil2560 from '../images/accueil-2560.webp';
 import equipe from '../images/equipe.webp';
 import ligue from '../images/ligue.webp';
 import { couleurs } from '../heros';
@@ -11,7 +12,12 @@ export default function Accueil({ heros, etat, inconnu, recherche, surRecherche,
   return (
     <>
       <section className="affiche">
-        <img src={ligue} alt="Flash, Cyborg, Wonder Woman, Superman, Batman et Aquaman côte à côte" />
+        <img
+          src={accueil1440}
+          srcSet={`${accueil1440} 1440w, ${accueil2560} 2560w`}
+          sizes="(max-width: 800px) 200vw, 100vw"
+          alt="Planche de bande dessinée : Superman, Batman, Wonder Woman et la Ligue au combat"
+        />
         <div className="cadre">
           <h1>Justice League</h1>
           <p>
@@ -66,7 +72,7 @@ export default function Accueil({ heros, etat, inconnu, recherche, surRecherche,
       </section>
 
       <section className="combat">
-        <img src={combat} alt="Planche de bande dessinée : la Ligue au combat" loading="lazy" />
+        <img src={ligue} alt="Flash, Cyborg, Wonder Woman, Superman, Batman et Aquaman côte à côte" loading="lazy" />
         <p className="cadre">L'équipe fait la force de la Justice League.</p>
       </section>
 

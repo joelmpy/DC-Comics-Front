@@ -269,9 +269,9 @@ button[aria-pressed='true'] {
 /* Accueil */
 .affiche > img {
   width: 100%;
-  height: min(68vh, 760px);
+  height: min(74vh, 900px);
   object-fit: cover;
-  object-position: 50% 22%;
+  object-position: 50% 0;
 }
 
 .affiche .cadre {
@@ -385,7 +385,7 @@ button[aria-pressed='true'] {
   width: 100%;
   height: min(70vh, 640px);
   object-fit: cover;
-  object-position: 50% 25%;
+  object-position: 50% 22%;
 }
 
 .combat p {
@@ -688,6 +688,7 @@ blockquote footer {
 
   .affiche > img {
     height: 52vh;
+    object-position: 21% 0;
   }
 
   .affiche .cadre,
