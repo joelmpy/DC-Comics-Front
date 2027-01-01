@@ -61,6 +61,11 @@ function App() {
     setTimeout(() => document.getElementById('personnages')?.scrollIntoView());
   };
 
+  const choisir = (suivant) => {
+    setRecherche('');
+    ouvrir(suivant);
+  };
+
   const accueil = () => {
     setRecherche('');
     ouvrir(null);
@@ -73,6 +78,7 @@ function App() {
         recherche={recherche}
         surRecherche={setRecherche}
         surValider={valider}
+        surChoix={choisir}
         surAccueil={accueil}
       />
       <main>

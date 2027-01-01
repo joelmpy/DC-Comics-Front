@@ -12,7 +12,7 @@ const liste = [
 const repondre = (ok, corps) => Promise.resolve({ ok, status: ok ? 200 : 500, json: async () => corps });
 const taper = (texte) => {
   fireEvent.change(screen.getByLabelText('Chercher un personnage'), { target: { value: texte } });
-  fireEvent.click(screen.getByText('Chercher'));
+  fireEvent.click(screen.getByRole('button', { name: 'Chercher' }));
 };
 
 beforeEach(() => {
@@ -38,6 +38,24 @@ test('chercher un nom exact ouvre sa fiche, et le retour marche', async () => {
   expect(window.location.search).toBe('?heros=batman');
   fireEvent.click(screen.getByText('Tous les personnages'));
   expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Justice League');
+});
+
+test('les propositions se choisissent au clavier et à la souris', async () => {
+  render(<App />);
+  await screen.findByText('Tous les personnages');
+  const champ = screen.getByRole('combobox');
+  fireEvent.focus(champ);
+  fireEvent.change(champ, { target: { value: 'bat' } });
+  expect(screen.getAllByRole('option')).toHaveLength(2);
+  fireEvent.keyDown(champ, { key: 'ArrowDown' });
+  fireEvent.keyDown(champ, { key: 'ArrowDown' });
+  expect(screen.getByRole('option', { selected: true })).toHaveTextContent('Batgirl');
+  fireEvent.keyDown(champ, { key: 'Escape' });
+  expect(screen.queryByRole('option')).toBeNull();
+  fireEvent.change(champ, { target: { value: 'napier' } });
+  fireEvent.click(screen.getByRole('option'));
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Joker');
+  expect(champ).toHaveValue('');
 });
 
 test('plusieurs résultats ou aucun restent dans la galerie', async () => {
